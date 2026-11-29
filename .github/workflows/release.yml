@@ -5,9 +5,8 @@ name: Draft release
 # the generated notes and publish the draft from the releases page.
 
 on:
-  push:
-    tags:
-      - "v*"
+  # Upstream release automation; disabled in this fork (los tags v* vienen de upstream), run manually if needed.
+  workflow_dispatch:
 
 permissions: {}
 

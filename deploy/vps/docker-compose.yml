@@ -57,7 +57,7 @@ services:
   #  de los stacks de la caja — postiz, atlas, glitchtip.)
   # ───────────────────────────────────────────────────────────────────────────
   outline-postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine3.24@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d   # 2026-11-29: fijado (antes 16-alpine flotante)
     container_name: outline-postgres
     restart: unless-stopped
     networks: [outline-data]
@@ -121,9 +121,9 @@ services:
   #   ssh -L 9101:127.0.0.1:9101 lvallejos@82.29.56.191  → http://localhost:9101
   # ───────────────────────────────────────────────────────────────────────────
   outline-minio:
-    # Silo (pgsty): fork mantenido de MinIO, mismo formato de datos. minio/minio está archivado
+    # Silo (pgsty): fork mantenido de MinIO, mismo formato de datos. 2026-11-29: 20261112 (SN-2026-020/022 críticos). minio/minio está archivado
     # desde 2026-04 y su última imagen no recibe parches.
-    image: pgsty/silo:RELEASE.2026-11-09T00-00-00Z@sha256:08ce1505b5eacefbad1ca07159b242b9ce045a11c2817e3bc257b25f77bbc02d
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329
     container_name: outline-minio
     restart: unless-stopped
     networks: [outline-data, outline-edge]
@@ -157,7 +157,7 @@ services:
   # El acceso es siempre por URL firmada; nunca anónimo.
   # ───────────────────────────────────────────────────────────────────────────
   outline-minio-init:
-    image: pgsty/mc:RELEASE.2026-11-09T00-00-00Z@sha256:82b1c51de77aa7687d4d2c1a2b388dc7752528a64377c48a3e1271dcac39dbcf
+    image: pgsty/mc:RELEASE.2026-11-12T00-00-00Z@sha256:b532278b7a3747dbab6fe45eebb40a653efa704e6758e24e9d9ec54fc96c1800
     container_name: outline-minio-init
     restart: "no"
     networks: [outline-data]
